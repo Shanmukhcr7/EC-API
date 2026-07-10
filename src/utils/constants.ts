@@ -1,0 +1,15 @@
+export const API_ENDPOINTS = {
+  LOGIN_PAGE: '/login',
+  CAPTCHA: '/captcha',
+  CITIZEN_LOGIN_VALIDATE: '/citizenLoginDetailsValidate',
+  VALIDATE_OTP: '/validateCitizenOTP',
+  AUTHENTICATE: '/authenticate',
+  DASHBOARD: '/CitizenDashboard',
+  GET_MANDAL: '/getMandalFromDivisionCitizenPortal',
+  GET_VILLAGE: '/getVillageFromMandalCitizenPortal',
+  GET_SURVEY: '/getSurveyECDetails',
+  GET_KHATA: '/getKhataNoCitizenEC',
+  GET_EC_DETAILS: '/getEcDetails',
+  DOWNLOAD_EC_DETAILS: '/downloadEcDetails',
+  DOWNLOAD_MV_CERTIFICATE: '/downloadMVcertificate',
+};

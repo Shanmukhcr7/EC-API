@@ -1,0 +1,74 @@
+openapi: 3.0.0
+info:
+  title: Bhu Bharati EC Automation API
+  version: 1.0.0
+  description: Enterprise-grade backend service for Bhu Bharati EC Retrieval.
+servers:
+  - url: /
+paths:
+  /health:
+    get:
+      summary: Health Check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  mode:
+                    type: string
+                  authenticated:
+                    type: boolean
+                  version:
+                    type: string
+  /api/ec/download:
+    post:
+      summary: Download Encumbrance Certificate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - district
+                - mandal
+                - village
+                - surveyNo
+                - khataNo
+              properties:
+                district:
+                  type: string
+                  example: Rangareddy
+                mandal:
+                  type: string
+                  example: Serilingampalle
+                village:
+                  type: string
+                  example: Kancha Gachibowli
+                surveyNo:
+                  type: string
+                  example: 12/1/a/1/2
+                khataNo:
+                  type: string
+                  example: '60001'
+      responses:
+        '200':
+          description: PDF Document
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Validation Error
+        '401':
+          description: Authentication failed
+        '404':
+          description: Details not found
+        '500':
+          description: Internal Server Error
